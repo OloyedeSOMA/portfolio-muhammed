@@ -1,48 +1,51 @@
-import ImportContactsOutlinedIcon from '@mui/icons-material/ImportContactsOutlined';
-import WorkspacePremiumOutlinedIcon from '@mui/icons-material/WorkspacePremiumOutlined';
-import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
+import { Element } from "react-scroll";
+import { GraduationCap } from "lucide-react";
+import Reveal from "./Reveal";
+
 const educationData = [
   {
-    icon: <SchoolOutlinedIcon color="primary"/>,
+    icon: GraduationCap,
     degree: "Bachelor of Engineering (B.Eng.) in Computer Engineering",
     school: "Lagos State University of Science and Technology, Nigeria",
-    duration: "2025 - 2030",
-    
-  },
-  
-  {
-    icon: <WorkspacePremiumOutlinedIcon color="primary"/>,
-    degree: "Frontend Web Development Training",
-    school: "KodeCamp",
-    duration: "2025",
+    duration: "2025 — 2030",
   },
 ];
 
 const EducationSection = () => {
   return (
-    <>
-        {educationData.map(data=>{
-            return(
-                <>
-                    <div className="col-12 col-md-8 col-lg-6 card shadow-sm border-0 rounded-3 p-3 mb-4">
-                    <div className="d-flex align-items-center">
-                        <div className="bg-light rounded-circle d-flex align-items-center justify-content-center me-3" style={{ width: "50px", height: "50px" }}>
-                        {data.icon}
-                        </div>
-                        <div>
-                        <h5 className="fw-bold mb-1">{data.degree}</h5>
-                        <p className="mb-0 text-muted">{data.school}</p>
-                        <p className="mb-0 text-muted">{data.duration}</p>
-                        <p className="text-primary mb-0">{data.grade}</p>
-                        </div>
-                    </div>
-                    </div>
-                </>
-            )
-        })}
-    </>
-    
-  )
-}
+    <Element name="education" id="education" className="relative py-24 md:py-28 border-t border-ink-600/60">
+      <div className="max-w-6xl mx-auto px-5 md:px-8">
+        <Reveal>
+          <p className="eyebrow mb-3">03 / Education</p>
+          <h2 className="font-display font-semibold text-3xl md:text-4xl text-mist mb-12 max-w-2xl">
+            Education.
+          </h2>
+        </Reveal>
 
-export default EducationSection
+        <div className="relative max-w-2xl">
+          <div className="absolute left-[27px] top-2 bottom-2 w-px bg-gradient-to-b from-signal/60 via-ink-600 to-transparent" />
+          <div className="space-y-8">
+            {educationData.map((data, i) => (
+              <Reveal key={data.degree} delay={i * 120}>
+                <div className="relative pl-[70px]">
+                  <div className="node-dot absolute left-0 top-0 w-14 h-14 rounded-2xl bg-ink-800 border border-ink-600 flex items-center justify-center">
+                    <data.icon size={22} className="text-signal" />
+                  </div>
+                  <div className="rounded-2xl border border-ink-600 bg-ink-800/40 p-5 md:p-6">
+                    <h3 className="font-display font-semibold text-mist text-lg leading-snug">
+                      {data.degree}
+                    </h3>
+                    <p className="text-mist-muted mt-1 text-sm">{data.school}</p>
+                    <p className="font-mono text-xs text-signal/80 mt-2">{data.duration}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Element>
+  );
+};
+
+export default EducationSection;
