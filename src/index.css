@@ -2,77 +2,66 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: dark;
-}
-
-* {
+html {
   scroll-behavior: smooth;
-}
-
-html,
-body {
-  background-color: #07080b;
-  color: #eef0f4;
+  scroll-padding-top: 1.5rem;
 }
 
 body {
-  font-family: "Inter", sans-serif;
+  background-color: #e4e5e1;
+  color: #202427;
+  font-family: "Source Serif 4", Georgia, serif;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#root {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
 ::selection {
-  background: rgba(76, 125, 255, 0.35);
-  color: #ffffff;
+  background: #f4b400;
+  color: #202427;
 }
 
-::-webkit-scrollbar {
-  width: 10px;
+:focus-visible {
+  outline: 3px solid #202427;
+  outline-offset: 3px;
 }
-::-webkit-scrollbar-track {
-  background: #07080b;
-}
-::-webkit-scrollbar-thumb {
-  background: #20232e;
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #2a3a6b;
+.on-dark :focus-visible {
+  outline-color: #f4b400;
 }
 
-.eyebrow {
-  font-family: "JetBrains Mono", monospace;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-size: 0.72rem;
-  color: #4c7dff;
-}
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1120px] px-5 md:px-10;
+  }
 
-.node-dot {
-  position: relative;
-}
-.node-dot::before {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 999px;
-  border: 1px solid rgba(76, 125, 255, 0.25);
-}
+  .condensed {
+    font-family: "Archivo", "Arial Narrow", sans-serif;
+    font-stretch: 62%;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+  .semi-condensed {
+    font-family: "Archivo", "Arial Narrow", sans-serif;
+    font-stretch: 78%;
+    font-weight: 700;
+  }
+
+  .section-title {
+    @apply condensed text-[clamp(3rem,8vw,5.5rem)] leading-[0.95];
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .link:hover {
+    background-color: #f4b400;
+    color: #202427;
+    text-decoration-color: transparent;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,10 +1,7 @@
-import { Element } from "react-scroll";
-import { ArrowUpRight, Check, Lock } from "lucide-react";
 import projectFour from "../assets/projectFour.png";
 import projectFive from "../assets/projectFive.png";
 import projectTwo from "../assets/projectTwo.png";
 import projectTen from "../assets/projectTen.png";
-import Reveal from "./Reveal";
 
 const projects = [
   {
@@ -20,7 +17,7 @@ const projects = [
   },
   {
     title: "OpportunityHub",
-    tech: ["Typescript", "Next.js", "Tailwind CSS", "TanStack Query", "React Hook Form", "REST APIs", "Google Analytics"],
+    tech: ["TypeScript", "Next.js", "Tailwind CSS", "TanStack Query", "React Hook Form", "REST APIs", "Google Analytics"],
     image: projectTwo,
     live: "https://oppurtunityhub-ng.vercel.app/",
     details: [
@@ -64,89 +61,62 @@ const projects = [
   },
 ];
 
-const ProjectsSection = () => {
+export default function ProjectsSection() {
   return (
-    <Element name="projects" id="projects" className="relative py-24 md:py-28 border-t border-ink-600/60 bg-ink-900/40">
-      <div className="max-w-6xl mx-auto px-5 md:px-8">
-        <Reveal>
-          <p className="eyebrow mb-3">05 / Projects</p>
-          <h2 className="font-display font-semibold text-3xl md:text-4xl text-mist mb-12 max-w-2xl">
-            Things I've shipped.
-          </h2>
-        </Reveal>
+    <section id="work" className="pt-24 md:pt-36">
+      <div className="wrap">
+        <h2 className="section-title">Work</h2>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, i) => (
-            <Reveal key={project.title} delay={i * 100}>
-              <div className="group h-full flex flex-col rounded-2xl border border-ink-600 bg-ink-800/40 overflow-hidden hover:border-signal/40 transition-colors">
-                <div className="relative overflow-hidden aspect-[16/10] bg-ink-900">
-                  {project.image ? (
-                    <>
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-ink-900/80 to-transparent" />
-                    </>
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center">
-                      <span className="font-mono text-xs text-mist-faint tracking-wider">
-                        INTERNAL PRODUCT
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                <div className="p-6 flex flex-col flex-1">
-                  <h3 className="font-display font-semibold text-lg text-mist mb-2">
-                    {project.title}
-                  </h3>
-
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    {project.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="font-mono text-[10px] tracking-wide text-signal/90 bg-signal/10 border border-signal/20 rounded-full px-2.5 py-1"
-                      >
-                        {t}
-                      </span>
-                    ))}
+        <div className="mt-14 space-y-20 md:space-y-28">
+          {projects.map((p) => (
+            <article key={p.title} className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+              <div className="min-w-0 lg:col-span-7">
+                {p.image ? (
+                  <a
+                    href={p.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${p.title} live site`}
+                    className="block bg-asphalt"
+                  >
+                    <img
+                      src={p.image}
+                      alt={`Screenshot of ${p.title}`}
+                      className="block h-auto w-full"
+                      loading="lazy"
+                    />
+                  </a>
+                ) : (
+                  <div className="flex aspect-[16/10] items-end bg-asphalt p-6 text-concrete">
+                    <p className="font-display font-medium">
+                      Internal product. The source is private.
+                    </p>
                   </div>
-
-                  <ul className="space-y-2 mb-6 flex-1">
-                    {project.details.map((item, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-sm text-mist-muted">
-                        <Check size={15} className="text-signal mt-0.5 shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {project.live ? (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-mist hover:text-signal transition-colors w-fit"
-                    >
-                      Live demo
-                      <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </a>
-                  ) : (
-                    <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-mist-faint w-fit">
-                      <Lock size={14} />
-                      Private repository
-                    </span>
-                  )}
-                </div>
+                )}
               </div>
-            </Reveal>
+
+              <div className="min-w-0 lg:col-span-5">
+                <h3 className="condensed text-4xl leading-none md:text-5xl">{p.title}</h3>
+                <p className="mt-3 font-display text-sm font-medium text-muted">
+                  {p.tech.join(", ")}
+                </p>
+                <ul className="mt-5 list-disc space-y-2 pl-5 marker:text-muted">
+                  {p.details.map((d) => (
+                    <li key={d}>{d}</li>
+                  ))}
+                </ul>
+                {p.live && (
+                  <p className="mt-6 font-display font-semibold">
+                    <a href={p.live} target="_blank" rel="noopener noreferrer" className="link">
+                      Visit the live site
+                    </a>
+                  </p>
+                )}
+              </div>
+            </article>
           ))}
         </div>
       </div>
-    </Element>
+    </section>
   );
-};
-
-export default ProjectsSection;
+}
