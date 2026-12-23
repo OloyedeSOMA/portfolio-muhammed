@@ -1,23 +1,23 @@
 export default function Footer() {
   return (
-    <footer id="contact" className="on-dark mt-28 bg-asphalt text-concrete md:mt-40">
-      <div className="h-3 bg-danfo" />
-      <div className="wrap py-16 md:py-24">
+    <footer id="contact" className="panel-signal">
+      <div className="wrap py-24 md:py-36">
         <h2 className="section-title">Contact</h2>
 
-        <p className="mt-10 max-w-[40ch] text-xl md:text-2xl">
-          Looking for a frontend developer on your team or a site built for
-          your business? Send me a message.
+        <p className="mt-10 max-w-[34ch] font-display text-2xl font-semibold leading-snug tracking-tight md:text-4xl">
+          Looking for a frontend developer on your team or a site built for your business? Send me
+          a message.
         </p>
 
         <a
           href="mailto:oloyedemuhammed12@gmail.com"
-          className="link semi-condensed mt-6 inline-block break-all text-[clamp(1.75rem,6vw,3.75rem)] leading-tight"
+          className="link mt-8 inline-block break-all font-display font-extrabold leading-tight tracking-tight"
+          style={{ fontSize: "clamp(1.35rem, 5vw, 4.75rem)" }}
         >
           oloyedemuhammed12@gmail.com
         </a>
 
-        <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-2 font-display font-medium">
+        <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-2 text-lg font-medium">
           <li>
             <a
               href="https://www.linkedin.com/in/muhammed-oloyede"
@@ -45,7 +45,7 @@ export default function Footer() {
           </li>
         </ul>
 
-        <p className="mt-16 text-sm opacity-70">© 2026 Oloyede Muhammed Akinwande</p>
+        <p className="mt-20 text-sm">© 2026 Oloyede Muhammed Akinwande</p>
       </div>
     </footer>
   );

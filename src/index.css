@@ -4,71 +4,91 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 1.5rem;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background-color: #e4e5e1;
-  color: #202427;
-  font-family: "Source Serif 4", Georgia, serif;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  @apply bg-paper font-sans text-ink antialiased;
+  line-height: 1.6;
 }
 
 ::selection {
-  background: #f4b400;
-  color: #202427;
+  background: #ff4b2b;
+  color: #0f1e33;
 }
 
 :focus-visible {
-  outline: 3px solid #202427;
+  outline: 3px solid currentColor;
   outline-offset: 3px;
-}
-.on-dark :focus-visible {
-  outline-color: #f4b400;
 }
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-[1120px] px-5 md:px-10;
-  }
-
-  .condensed {
-    font-family: "Archivo", "Arial Narrow", sans-serif;
-    font-stretch: 62%;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-  }
-
-  .semi-condensed {
-    font-family: "Archivo", "Arial Narrow", sans-serif;
-    font-stretch: 78%;
-    font-weight: 700;
+    @apply mx-auto w-full max-w-[1280px] px-5 md:px-10;
   }
 
   .section-title {
-    @apply condensed text-[clamp(3rem,8vw,5.5rem)] leading-[0.95];
+    @apply font-display font-bold leading-[0.9] tracking-tight;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+  }
+
+  /* Surfaces also set the colours that links use on them. */
+  .panel-ink {
+    @apply bg-ink text-paper;
+    --fill: #ff4b2b;
+    --on-fill: #0f1e33;
+  }
+  .panel-signal {
+    @apply bg-signal text-ink;
+    --fill: #0f1e33;
+    --on-fill: #eeede8;
+  }
+  .panel-mist {
+    @apply bg-mist text-ink;
+    --fill: #ff4b2b;
+    --on-fill: #0f1e33;
   }
 
   .link {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-    transition: background-color 0.15s, color 0.15s;
+    background-image: linear-gradient(var(--fill, #ff4b2b), var(--fill, #ff4b2b));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 2px;
+    padding-bottom: 1px;
+    transition: background-size 0.25s ease, color 0.25s ease;
   }
-  .link:hover {
-    background-color: #f4b400;
-    color: #202427;
-    text-decoration-color: transparent;
+  .link:hover,
+  .link:focus-visible {
+    background-size: 100% 100%;
+    color: var(--on-fill, #0f1e33);
+  }
+
+  /* Hero name: each letter rises, then ripples through the weight axis. */
+  .name-letter {
+    display: inline-block;
+    animation:
+      rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards,
+      wave 1.5s ease-out backwards;
+    animation-delay:
+      calc(var(--i) * 55ms + 150ms),
+      calc(var(--i) * 55ms + 450ms);
+  }
+
+  .hero-enter {
+    animation: enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
   }
 }

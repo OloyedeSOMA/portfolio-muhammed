@@ -1,3 +1,5 @@
+import { useInView } from "../hooks/motion";
+
 const experience = [
   {
     role: "Frontend Developer Intern",
@@ -56,35 +58,43 @@ const experience = [
   },
 ];
 
+// A rule draws itself across the top of each role as it scrolls into view.
+function Job({ job }) {
+  const [ref, seen] = useInView();
+  return (
+    <li ref={ref} className="pb-14">
+      <span
+        aria-hidden="true"
+        className={`block h-[3px] origin-left bg-ink transition-transform duration-[1100ms] ease-out ${
+          seen ? "scale-x-100" : "scale-x-0"
+        }`}
+      />
+      <div className="grid gap-x-10 gap-y-2 pt-6 md:grid-cols-[200px_minmax(0,1fr)]">
+        <p className="font-medium tabular-nums text-muted">{job.duration}</p>
+        <div className="max-w-[62ch]">
+          <h3 className="font-display text-3xl font-bold leading-tight tracking-tight">{job.role}</h3>
+          <p className="text-lg font-medium">{job.company}</p>
+          <p className="mt-1 text-muted">{job.tech.join(", ")}</p>
+          <ul className="mt-4 list-disc space-y-2 pl-5">
+            {job.details.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </li>
+  );
+}
+
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="pt-28 md:pt-40">
-      <div className="wrap">
-        <h2 className="section-title">Experience</h2>
-
-        <ol className="mt-14 space-y-14">
-          {experience.map((job) => (
-            <li
-              key={`${job.role}-${job.company}-${job.duration}`}
-              className="grid gap-x-12 gap-y-2 md:grid-cols-[200px_minmax(0,1fr)]"
-            >
-              <p className="font-display font-semibold tabular-nums text-muted">{job.duration}</p>
-              <div className="max-w-[62ch]">
-                <h3 className="semi-condensed text-2xl leading-tight">{job.role}</h3>
-                <p className="font-display font-medium">{job.company}</p>
-                <p className="mt-1 font-display text-sm font-medium text-muted">
-                  {job.tech.join(", ")}
-                </p>
-                <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-muted">
-                  {job.details.map((d) => (
-                    <li key={d}>{d}</li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
+    <section id="experience" className="wrap py-28 md:py-40">
+      <h2 className="section-title">Experience</h2>
+      <ol className="mt-14 md:mt-20">
+        {experience.map((job) => (
+          <Job key={`${job.role}-${job.company}-${job.duration}`} job={job} />
+        ))}
+      </ol>
     </section>
   );
 }
