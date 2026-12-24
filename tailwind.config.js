@@ -11,8 +11,9 @@ export default {
         muted: "#566272",
       },
       fontFamily: {
-        display: ['"Bricolage Grotesque Variable"', "Arial", "sans-serif"],
-        sans: ['"Instrument Sans Variable"', "system-ui", "sans-serif"],
+        display: ['"Fraunces Variable"', "Georgia", "serif"],
+        sans: ['"Plus Jakarta Sans Variable"', "system-ui", "sans-serif"],
+        mono: ['"JetBrains Mono Variable"', "ui-monospace", "monospace"],
       },
       screens: {
         // Tall enough and wide enough for the sticky, stacking project panels.
@@ -24,9 +25,9 @@ export default {
           "100%": { transform: "translateY(0)" },
         },
         wave: {
-          "0%": { fontVariationSettings: '"wght" 200, "wdth" 100' },
-          "55%": { fontVariationSettings: '"wght" 800, "wdth" 78' },
-          "100%": { fontVariationSettings: '"wght" 500, "wdth" 100' },
+          "0%": { fontVariationSettings: '"wght" 200, "SOFT" 0' },
+          "55%": { fontVariationSettings: '"wght" 800, "SOFT" 100' },
+          "100%": { fontVariationSettings: '"wght" 500, "SOFT" 0' },
         },
         reveal: {
           "0%": { clipPath: "inset(100% 0 0 0)" },

@@ -151,7 +151,7 @@ export default function ProjectsSection() {
                   />
                 </a>
                 <div className="lg:col-span-5">
-                  <p className="font-medium opacity-80">{p.tech.join(", ")}</p>
+                  <p className="font-mono text-sm leading-relaxed opacity-80">{p.tech.join(", ")}</p>
                   <ul className="mt-4 list-disc space-y-3 pl-5 text-lg leading-snug">
                     {p.details.map((d) => (
                       <li key={d}>{d}</li>
@@ -172,7 +172,7 @@ export default function ProjectsSection() {
       <div className="wrap pt-16 md:pt-24">
         <div className="max-w-[60ch]">
           <h3 className="font-display text-3xl font-bold tracking-tight md:text-4xl">KodeCamp LMS</h3>
-          <p className="mt-2 font-medium text-muted">React, TypeScript, Tailwind CSS, Playwright</p>
+          <p className="mt-2 font-mono text-sm text-muted">React, TypeScript, Tailwind CSS, Playwright</p>
           <p className="mt-4 text-lg">
             Contributed to redesigning the internal KodeCamp Learning Management System, built
             reusable UI components to improve design consistency, and maintained Playwright E2E

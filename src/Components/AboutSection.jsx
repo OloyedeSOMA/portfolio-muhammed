@@ -28,7 +28,7 @@ export default function AboutSection() {
           {toolkit.map((group) => (
             <div key={group.label}>
               <dt className="font-display text-2xl font-bold tracking-tight">{group.label}</dt>
-              <dd className="mt-2 opacity-85">{group.items}</dd>
+              <dd className="mt-2 font-mono text-sm leading-relaxed opacity-85">{group.items}</dd>
             </div>
           ))}
         </dl>

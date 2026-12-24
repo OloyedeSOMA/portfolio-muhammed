@@ -1,5 +1,6 @@
-import "@fontsource-variable/bricolage-grotesque/wdth.css";
-import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/fraunces/full.css";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/jetbrains-mono";
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'

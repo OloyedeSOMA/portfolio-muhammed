@@ -6,7 +6,7 @@ const NEAR = 800; // weight directly under the pointer
 const RADIUS = 240; // px of influence around the pointer
 
 // The name is set one letter at a time. Letters under or near the pointer
-// grow heavier and slightly narrower (so the word keeps about the same width).
+// grow heavier and rounder (Fraunces' weight and softness axes).
 export default function ReactiveName({ lines }) {
   const root = useRef(null);
 
@@ -42,8 +42,8 @@ export default function ReactiveName({ lines }) {
         else influence[i] = target;
 
         const wght = Math.round(REST + (NEAR - REST) * influence[i]);
-        const wdth = Math.round(100 - 22 * influence[i]);
-        letter.style.fontVariationSettings = `"wght" ${wght}, "wdth" ${wdth}`;
+        const soft = Math.round(100 * influence[i]);
+        letter.style.fontVariationSettings = `"wght" ${wght}, "SOFT" ${soft}`;
       });
 
       if (moving) raf = requestAnimationFrame(frame);
@@ -75,7 +75,7 @@ export default function ReactiveName({ lines }) {
     <h1
       ref={root}
       aria-label={lines.join(" ")}
-      className="font-display text-[clamp(2.5rem,14vw,5.5rem)] md:text-[clamp(3.75rem,9vw,8.25rem)] font-bold leading-[0.92] tracking-[-0.03em]"
+      className="font-display text-[clamp(2.5rem,14vw,5.5rem)] md:text-[clamp(3.75rem,10vw,9.5rem)] font-bold leading-[0.92] tracking-[-0.03em]"
     >
       {lines.map((line) => (
         <span
@@ -92,7 +92,7 @@ export default function ReactiveName({ lines }) {
                 className="name-letter"
                 style={{
                   "--i": i,
-                  fontVariationSettings: `"wght" ${REST}, "wdth" 100`,
+                  fontVariationSettings: `"wght" ${REST}, "SOFT" 0`,
                 }}
               >
                 {char}

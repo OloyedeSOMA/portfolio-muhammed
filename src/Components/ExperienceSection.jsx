@@ -74,7 +74,7 @@ function Job({ job }) {
         <div className="max-w-[62ch]">
           <h3 className="font-display text-3xl font-bold leading-tight tracking-tight">{job.role}</h3>
           <p className="text-lg font-medium">{job.company}</p>
-          <p className="mt-1 text-muted">{job.tech.join(", ")}</p>
+          <p className="mt-2 font-mono text-sm leading-relaxed text-muted">{job.tech.join(", ")}</p>
           <ul className="mt-4 list-disc space-y-2 pl-5">
             {job.details.map((d) => (
               <li key={d}>{d}</li>
