@@ -81,7 +81,7 @@ export default function ReactiveName({ lines }) {
         <span
           key={line}
           aria-hidden="true"
-          className="block overflow-hidden whitespace-nowrap pb-[0.1em] pt-[0.04em]"
+          className="block -mb-[0.12em] overflow-hidden whitespace-nowrap pb-[0.22em] pt-[0.04em]"
         >
           {[...line].map((char) => {
             const i = index++;
